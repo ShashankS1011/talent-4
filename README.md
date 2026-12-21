@@ -11,12 +11,16 @@ Everyone listed here has had at least one pull request merged in a public [crypt
 ## Directory
 
 <!-- directory:start -->
-_No entries yet. Be the first: see [how to add yourself](JOINING.md)._
+| | Who | What they do | Availability | Areas | Merged PRs |
+|---|---|---|---|---|---|
+| <img src="https://github.com/mmatchyn2.png?size=96" width="40" height="40" alt="mmatchyn2"> | [Mark Matchynski](people/mmatchyn2.md) · [@mmatchyn2](https://github.com/mmatchyn2)<br>Murrieta, USA, UTC-8 | Staff-Level Software Engineer \| AI-Driven Engineering \| API Development | Open to offers<br>contract, consulting, part-time, full-time · remote, hybrid | Python, C#, Jenkins, MCP and Skills with AI, SQL Databases | [5](https://github.com/search?q=org%3Acryptuon+is%3Apublic+is%3Apr+is%3Amerged+author%3Ammatchyn2&type=pullrequests) |
+| <img src="https://github.com/suirindo.png?size=96" width="40" height="40" alt="suirindo"> | [Tomohiro Iida](people/suirindo.md) · [@suirindo](https://github.com/suirindo)<br>Kyoto, Japan, UTC+9 | Web3 integration and developer tooling \| CEO, Netsujo Inc. | Open to offers<br>contract, consulting, research, collaboration · remote | Web3, Node.js, integration testing | [47](https://github.com/search?q=org%3Acryptuon+is%3Apublic+is%3Apr+is%3Amerged+author%3Asuirindo&type=pullrequests) |
+| <img src="https://github.com/vdimarco.png?size=96" width="40" height="40" alt="vdimarco"> | [Vaughn DiMarco](people/vdimarco.md) · [@vdimarco](https://github.com/vdimarco)<br>Canada, UTC-5 | AI operations consultant: agent workflows, local-model platforms and operations runbooks | Open to offers<br>consulting, contract · remote | AI agents, LLM inference, operations, runbooks, Kubernetes, Python, TypeScript | [2](https://github.com/search?q=org%3Acryptuon+is%3Apublic+is%3Apr+is%3Amerged+author%3Avdimarco&type=pullrequests) |
 <!-- directory:end -->
 
 ## How it works
 
-- **Proof of work, not claims.** You can only be listed once a pull request of yours has been merged in a public cryptuon repository, and your page links it. An automated check confirms this on every pull request here, and the table shows how many cryptuon pull requests each person has had merged.
+- **Proof of work, not claims.** You can only be listed once a pull request of yours has been merged in a public cryptuon repository, and your page links it. An automated check confirms this on every pull request here, and the table shows how many cryptuon pull requests each person has had merged. The table is rebuilt automatically when a page changes and once a day.
 - **Real profiles.** Everyone listed has a complete GitHub profile with a name, a bio and their own profile picture, on an account in good standing. Accounts GitHub has flagged or suspended can't be listed.
 - **Run by the maintainer.** [@dipankar](https://github.com/dipankar) reviews and merges every page and every role post.
 - **A directory, not a team.** A page here gives no access to any cryptuon repository and doesn't make anyone a member of the organisation. Contributors are credited separately, on the contributor wall on the [cryptuon profile](https://github.com/cryptuon).
