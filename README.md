@@ -21,6 +21,23 @@ Everyone listed here has had at least one pull request merged in a public [crypt
 | <img src="https://github.com/vdimarco.png?size=96" width="40" height="40" alt="vdimarco"> | [Vaughn DiMarco](people/vdimarco.md) · [@vdimarco](https://github.com/vdimarco)<br>Canada, UTC-5 | AI operations consultant: agent workflows, local-model platforms and operations runbooks | Open to offers<br>consulting, contract · remote | AI agents, LLM inference, operations, runbooks, Kubernetes, Python, TypeScript | [2](https://github.com/search?q=org%3Acryptuon+is%3Apublic+is%3Apr+is%3Amerged+author%3Avdimarco&type=pullrequests) |
 <!-- directory:end -->
 
+## Browse by track
+
+Tracks are the kinds of work people get hired for, defined in [ways to contribute](https://github.com/cryptuon/.github/blob/main/notes/contributing-paths.md). Each track's issues carry a `track:` label across cryptuon, and people can list up to three tracks on their page. Hiring for one? [Post a role](https://github.com/cryptuon/talent/issues/new?template=role.yml) and pick the track.
+
+<!-- tracks:start -->
+| Track | Open issues | People |
+|---|---|---|
+| Solana program engineer | [`track: solana-programs`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+solana-programs%22&type=issues) | _nobody yet_ |
+| EVM and protocol engineer | [`track: evm-protocol`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+evm-protocol%22&type=issues) | _nobody yet_ |
+| Compiler and language engineer | [`track: compilers`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+compilers%22&type=issues) | _nobody yet_ |
+| AI agent engineer | [`track: ai-agents`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+ai-agents%22&type=issues) | _nobody yet_ |
+| Prediction-market and trading engineer | [`track: trading`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+trading%22&type=issues) | _nobody yet_ |
+| Validator and security engineer | [`track: security`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+security%22&type=issues) | _nobody yet_ |
+| Data and infrastructure engineer | [`track: data-infra`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+data-infra%22&type=issues) | _nobody yet_ |
+| Developer advocate and technical writer | [`track: devrel`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+devrel%22&type=issues) | _nobody yet_ |
+<!-- tracks:end -->
+
 ## How it works
 
 - **Proof of work, not claims.** You can only be listed once a pull request of yours has been merged in a public cryptuon repository, and your page links it. An automated check confirms this on every pull request here, and the table shows how many cryptuon pull requests each person has had merged. The table is rebuilt automatically when a page changes and once a day.

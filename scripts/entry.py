@@ -6,14 +6,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hub import EXTRA_RULES, ORG  # noqa: E402
+from hub import EXTRA_RULES, MAX_TRACKS, ORG, TRACKS  # noqa: E402
 
 OPEN_TO = {"full-time", "part-time", "contract", "consulting", "advisory",
            "research", "speaking", "mentoring", "collaboration"}
 AVAILABILITY = {"available-now", "open-to-offers", "not-looking"}
 WORK_MODE = {"remote", "hybrid", "on-site"}
 REQUIRED = ("github", "name", "headline", "availability", "open_to", "work_mode", "areas")
-ALLOWED = set(REQUIRED) | {"location", "timezone", "links"}
+ALLOWED = set(REQUIRED) | {"location", "timezone", "links", "tracks"}
 SECTIONS = ("## What I can do for you", "## Proof of work")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"\+?\d[\d\s().-]{8,}\d")
@@ -40,6 +40,11 @@ def parse(text: str) -> tuple[dict[str, str], str]:
             raise ValueError(f"line {n}: '{key}' appears twice")
         meta[key] = value.strip()
     return meta, body
+
+
+def tracks(meta: dict[str, str]) -> list[str]:
+    """The track slugs a page lists, lower case, in the order given (empty if it lists none)."""
+    return [v.strip().lower() for v in meta.get("tracks", "").split(",") if v.strip()]
 
 
 def validate(path: Path, author: str | None = None) -> list[str]:
@@ -78,6 +83,15 @@ def validate(path: Path, author: str | None = None) -> list[str]:
     areas = [v.strip() for v in meta.get("areas", "").split(",") if v.strip()]
     if len(areas) > 8:
         errors.append("areas: list at most 8")
+    if "tracks" in meta:
+        chosen = tracks(meta)
+        bad = [v for v in chosen if v not in TRACKS]
+        if bad:
+            errors.append(f"tracks: unknown {bad} (allowed: {', '.join(TRACKS)})")
+        if not 1 <= len(chosen) <= MAX_TRACKS:
+            errors.append(f"tracks: list one to {MAX_TRACKS}, or leave the field out")
+        if len(set(chosen)) != len(chosen):
+            errors.append("tracks: list each track once")
     links = [v.strip() for v in meta.get("links", "").split(",") if v.strip()]
     if len(links) > 3:
         errors.append("links: at most 3")

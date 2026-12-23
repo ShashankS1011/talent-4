@@ -8,6 +8,7 @@ work_mode: remote
 location: City, Country
 timezone: UTC+1
 areas: Rust, compilers, Zig
+tracks: compilers, evm-protocol
 links: https://example.com, https://www.linkedin.com/in/your-name
 ---
 

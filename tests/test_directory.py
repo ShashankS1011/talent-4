@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_index  # noqa: E402
-from hub import ORG  # noqa: E402
+from hub import ORG, TRACKS  # noqa: E402
 
 PAGE = """---
 github: {login}
@@ -26,7 +26,7 @@ work_mode: remote
 location: Lisbon, Portugal
 timezone: UTC+0
 areas: Rust, testing
----
+{tracks}---
 
 ## What I can do for you
 
@@ -58,9 +58,10 @@ class Table(unittest.TestCase):
         self.addCleanup(patch.stop)
 
     def add(self, login: str, name: str, availability: str = "open-to-offers",
-            headline: str = "Rust engineer") -> None:
+            headline: str = "Rust engineer", tracks: str = "") -> None:
         (self.dir / "people" / f"{login}.md").write_text(
-            PAGE.format(login=login, name=name, headline=headline, availability=availability, org=ORG),
+            PAGE.format(login=login, name=name, headline=headline, availability=availability, org=ORG,
+                        tracks=f"tracks: {tracks}\n" if tracks else ""),
             encoding="utf-8")
 
     def build(self) -> tuple[int, str]:
@@ -92,6 +93,31 @@ class Table(unittest.TestCase):
         self.assertIn(f"[7](https://github.com/search?q=org%3A{ORG}+is%3Apublic+is%3Apr+is%3Amerged"
                       "+author%3Abob&type=pullrequests)", lines[2])
 
+    def tracks(self, readme: str) -> dict[str, str]:
+        block = readme.split(build_index.TRACKS_START)[1].split(build_index.TRACKS_END)[0].strip()
+        lines = block.splitlines()
+        self.assertEqual(lines[:2], build_index.TRACKS_HEADER)
+        return {re.search(r"label%3A%22track%3A\+([a-z-]+)%22", line).group(1): line.rsplit("|", 2)[1].strip()
+                for line in lines[2:]}
+
+    def test_tracks_table(self):
+        self.add("zed", "Zed Open", tracks="compilers, security")
+        self.add("amy", "Amy Busy", availability="not-looking", tracks="Compilers")
+        self.add("bob", "Bob Free", availability="available-now", tracks="compilers")
+        self.add("cat", "Cat None")
+        with mock.patch.object(build_index.subprocess, "run", return_value=ok()):
+            code, readme = self.build()
+        self.assertEqual(code, 0)
+        people = self.tracks(readme)
+        self.assertEqual(list(people), list(TRACKS))
+        self.assertEqual(people["compilers"],
+                         "[Bob Free](people/bob.md), [Amy Busy](people/amy.md), [Zed Open](people/zed.md)")
+        self.assertEqual(people["security"], "[Zed Open](people/zed.md)")
+        self.assertEqual(people["devrel"], build_index.NOBODY)
+        self.assertNotIn("Cat None", "".join(people.values()))
+        self.assertIn(f"https://github.com/search?q=org%3A{ORG}+is%3Aissue+is%3Aopen"
+                      "+label%3A%22track%3A+compilers%22&type=issues", readme)
+
     def test_rebuild_is_stable(self):
         self.add("amy", "Amy")
         with mock.patch.object(build_index.subprocess, "run", return_value=ok()):
@@ -105,6 +131,7 @@ class Table(unittest.TestCase):
             code, readme = self.build()
         self.assertEqual(code, 0)
         self.assertEqual(self.directory(readme), [build_index.EMPTY])
+        self.assertEqual(set(self.tracks(readme).values()), {build_index.NOBODY})
 
     def test_search_retries_then_succeeds(self):
         self.add("amy", "Amy")

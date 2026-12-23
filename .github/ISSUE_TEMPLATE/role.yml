@@ -21,6 +21,23 @@ body:
       options: [Full-time, Part-time, Contract, Consulting engagement, Research collaboration, Speaking]
     validations:
       required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      description: The kind of work, using cryptuon's contributor tracks. People list their tracks on their pages; see "Browse by track" in the README.
+      options:
+        - Solana program engineer (solana-programs)
+        - EVM and protocol engineer (evm-protocol)
+        - Compiler and language engineer (compilers)
+        - AI agent engineer (ai-agents)
+        - Prediction-market and trading engineer (trading)
+        - Validator and security engineer (security)
+        - Data and infrastructure engineer (data-infra)
+        - Developer advocate and technical writer (devrel)
+        - Other or more than one
+    validations:
+      required: false
   - type: input
     id: location
     attributes:

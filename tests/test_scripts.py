@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_index  # noqa: E402
 import check_pr  # noqa: E402
 import entry  # noqa: E402
-from hub import EXTRA_RULES, MAINTAINERS, ORG  # noqa: E402
+from hub import EXTRA_RULES, MAINTAINERS, ORG, TRACKS  # noqa: E402
 
 LOGIN = "octo-dev"
 PAGE = f"""---
@@ -105,6 +105,30 @@ class Pages(unittest.TestCase):
                          ("location: Lisbon, Portugal", "shoe_size: 9")):
             with self.subTest(field=new):
                 self.assertNotEqual(self.errors(PAGE.replace(old, new)), [])
+
+    def test_tracks_are_optional(self):
+        self.assertNotIn("tracks:", PAGE)
+        self.assertEqual(self.errors(PAGE), [])
+
+    def test_valid_tracks(self):
+        for value in ("compilers", "solana-programs, security", "AI-Agents, trading, devrel",
+                      ", ".join(list(TRACKS)[:3])):
+            with self.subTest(tracks=value):
+                self.assertEqual(self.errors(PAGE.replace("areas:", f"tracks: {value}\nareas:")), [])
+
+    def test_invalid_tracks(self):
+        for value, why in (("rust", "unknown"), ("compilers, blockchain", "unknown"),
+                           ("compilers, trading, devrel, security", "one to 3"),
+                           ("", "one to 3"), ("compilers, compilers", "once")):
+            with self.subTest(tracks=value):
+                errs = self.errors(PAGE.replace("areas:", f"tracks: {value}\nareas:"))
+                self.assertTrue(any(e.split(": ", 1)[1].startswith("tracks:") and why in e for e in errs), errs)
+
+    def test_existing_pages_are_valid(self):
+        for path in sorted((ROOT / "people").glob("*.md")):
+            if path.name != "README.md":
+                with self.subTest(page=path.name):
+                    self.assertEqual(entry.validate(path), [])
 
     def test_word_limit(self):
         self.assertTrue(any("limit is 300" in e for e in self.errors(PAGE + "word " * 300)))
@@ -235,6 +259,12 @@ class Index(unittest.TestCase):
         self.assertIn(f"[Octo Dev](people/{LOGIN}.md)", readme)
         self.assertIn("**Available now**", readme)
         self.assertEqual(readme.count(build_index.START), 1)
+
+    def test_committed_tracks_table_matches_people(self):
+        """The 'Browse by track' table needs no network, so the committed one must be current."""
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        block = readme.split(build_index.TRACKS_START)[1].split(build_index.TRACKS_END)[0].strip()
+        self.assertEqual(block, build_index.tracks_table(ROOT))
 
     def test_committed_readme_matches_people(self):
         """README.md has an empty directory while people/ holds no pages."""
