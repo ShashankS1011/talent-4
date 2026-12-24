@@ -8,13 +8,13 @@ work_mode: remote
 location: India
 timezone: UTC+5:30
 areas: Rust, Go, Python, Data Infra, Android
-tracks: data-infra, relayer
+tracks: data-infra
 links: https://github.com/ShashankS1011
 ---
 
 ## What I can do for you
 
-I build high-throughput data processing pipelines, structured JSON logging frameworks, and relayer tooling. Specialized in backend systems architecture and automated testing.
+I build data pipelines that handle a lot of traffic, structured JSON logging for backend services, and tooling for relayers. Most of my work is in backend systems and the tests that keep them honest.
 
 ## Proof of work
 
@@ -22,8 +22,8 @@ I build high-throughput data processing pipelines, structured JSON logging frame
 
 ## Experience
 
-Senior systems engineer with extensive experience in distributed relayer logging, database engines, and cross-platform infrastructure.
+I have worked as a senior systems engineer on distributed relayer logging, database engines, and infrastructure that runs across platforms.
 
 ## How to reach me
 
-Through the links above.
+The links above are the best way to reach me.
