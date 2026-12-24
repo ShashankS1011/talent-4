@@ -34,7 +34,7 @@ Tracks are the kinds of work people get hired for, defined in [ways to contribut
 | AI agent engineer | [`track: ai-agents`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+ai-agents%22&type=issues) | _nobody yet_ |
 | Prediction-market and trading engineer | [`track: trading`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+trading%22&type=issues) | _nobody yet_ |
 | Validator and security engineer | [`track: security`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+security%22&type=issues) | _nobody yet_ |
-| Data and infrastructure engineer | [`track: data-infra`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+data-infra%22&type=issues) | _nobody yet_ |
+| Data and infrastructure engineer | [`track: data-infra`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+data-infra%22&type=issues) | [Shashank Singh](people/shashanks1011.md) |
 | Developer advocate and technical writer | [`track: devrel`](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+devrel%22&type=issues) | _nobody yet_ |
 <!-- tracks:end -->
 
